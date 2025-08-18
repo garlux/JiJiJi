@@ -108,20 +108,21 @@ local function destroyElectricTrails()
     end
     electricTrails = {}
 end
-
+local amarella = 16
 local function startShaking()
     while isFlash do
         if humanoid.MoveDirection.Magnitude < 0.1 then
             local offset = Vector3.new(
-                math.random(-8, 8) * 0.1,
-                math.random(-8, 8) * 0,
-                math.random(-8, 8) * 0
+                amarella,
+                0,
+                0
             )
             pcall(function()
                 hrp.CFrame = hrp.CFrame * CFrame.new(offset)
             end)
         end
         task.wait(0.03)
+		amarella = amarella*-1
     end
 end
 
@@ -176,7 +177,7 @@ btnToggle.Text = "⚡ Toggle"
 btnToggle.TextSize = 18
 btnToggle.Font = Enum.Font.GothamBold
 btnToggle.TextColor3 = Color3.new(1, 1, 1)
-btnToggle.Draggable = false
+btnToggle.Draggable = true
 btnToggle.Active = true
 uiCorner:Clone().Parent = btnToggle
 uiStroke:Clone().Parent = btnToggle
@@ -191,7 +192,7 @@ btnColor.Text = "🎨 Color"
 btnColor.TextSize = 18
 btnColor.Font = Enum.Font.GothamBold
 btnColor.TextColor3 = Color3.new(1, 1, 1)
-btnColor.Draggable = false
+btnColor.Draggable = true
 btnColor.Active = true
 uiCorner:Clone().Parent = btnColor
 uiStroke:Clone().Parent = btnColor
